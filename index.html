@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Будешь моей Валентинкой?</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #ffccd5, #ffe6f0);
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* Pusheen на фоне */
+  body::before {
+    content: "";
+    position: absolute;
+    width: 70vw;
+    height: 70vw;
+    max-width: 400px;
+    max-height: 400px;
+    background: url('https://png.klev.club/uploads/posts/2024-04/png-klev-club-fmw5-p-pushin-png-5.png') no-repeat center;
+    background-size: contain;
+    opacity: 0.15;
+    bottom: 0;
+    right: 0;
+    z-index: 0;
+  }
+
+  h1 {
+    color: #ff3366;
+    font-size: 7vw;
+    z-index: 2;
+    padding: 0 15px;
+  }
+
+  .buttons {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    z-index: 2;
+  }
+
+  button {
+    position: absolute;
+    padding: 15px 25px;
+    font-size: 5vw;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  #yesBtn {
+    background-color: #ff3366;
+    color: white;
+    left: 15%;
+    top: 40px;
+  }
+
+  #noBtn {
+    background-color: #ccc;
+    right: 15%;
+    top: 40px;
+  }
+
+  .dancing {
+    position: absolute;
+    width: 35vw;
+    max-width: 180px;
+    pointer-events: none;
+    animation: float 2s ease-in-out infinite;
+    z-index: 3;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+  }
+</style>
+</head>
+<body>
+
+<h1 id="title">Милана, будешь моей Валентинкой? 💖</h1>
+
+<div class="buttons" id="buttons">
+  <button id="yesBtn">Да</button>
+  <button id="noBtn">Нет</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const buttons = document.getElementById('buttons');
+const title = document.getElementById('title');
+
+let yesSize = 1;
+
+// Движение кнопки (для телефона и ПК)
+function moveNoBtn() {
+  const maxX = window.innerWidth - noBtn.offsetWidth;
+  const maxY = window.innerHeight - noBtn.offsetHeight;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+}
+
+// Для ПК
+noBtn.addEventListener('mouseenter', () => {
+  yesSize += 0.2;
+  yesBtn.style.transform = `scale(${yesSize})`;
+  moveNoBtn();
+});
+
+// Для телефона
+noBtn.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  yesSize += 0.2;
+  yesBtn.style.transform = `scale(${yesSize})`;
+  moveNoBtn();
+});
+
+// Нажатие "Да"
+yesBtn.addEventListener('click', () => {
+
+  title.innerText = "УРААА 💖";
+  buttons.style.display = "none";
+
+  for (let i = 0; i < 6; i++) {
+    const pusheen = document.createElement("img");
+    pusheen.src = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHB0aWJiaGU5bnRhZ28wMWF0c3UwOHA3b2N1ejN0azY0cWN0NG9sMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IMfi5ugpf3W1y/giphy.gif";
+    pusheen.classList.add("dancing");
+
+    pusheen.style.left = Math.random() * (window.innerWidth - 150) + "px";
+    pusheen.style.top = Math.random() * (window.innerHeight - 150) + "px";
+
+    document.body.appendChild(pusheen);
+  }
+
+});
+</script>
+
+</body>
+</html>
